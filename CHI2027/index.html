@@ -1,85 +1,338 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | FlourishingHCI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="index.html">
+          <span class="flourishing">Flourishing</span><span class="hci">HCI</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="cfp.html">Call for Papers</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="participants.html">Participants &amp; Contributions</a>
+        </nav>
+      </div>
+    </header>
 
-  <title>FlourishingHCI</title>
+    <main class="wrap" id="main">
+      <div class="hero">
+        <p class="eyebrow">A workshop at CHI 2027 · Pittsburgh, USA</p>
+        <h1>
+          <span>HCI and Creativity:</span><br>
+          <span class="hero-accent">Towards Human Flourishing</span>
+        </h1>
+        <p class="meta">Conference dates: 10–14 May 2027 · Workshop timing to be confirmed</p>
+        <div class="hero-actions">
+          <a class="button" href="cfp.html">Call for Papers</a>
+          <a class="button secondary"
+             href="assets/CHI27-HCI_Creativity_Flourishing_Workshop.pdf"
+             target="_blank"
+             rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M8 13h8"/>
+              <path d="M8 17h8"/>
+            </svg>
+            Workshop Proposal (PDF)
+          </a>
+        </div>
+      </div>
 
-  <!-- Hand-drawn font loaded automatically by the browser -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
+      <section>
+        <h2>About the Workshop</h2>
+        <p>
+          Creative practice can help us to feel happy, reflect and understand ourselves, or learn new skills.
+          Yet research on creativity support tools (CSTs) has traditionally emphasised the experience of using the tool and the quality of creative artefacts. 
+          As generative AI systems increasingly participate in creative ideation and production, questions about what—and whom—creativity support 
+          is for become particularly pertinent.
+        </p>
+        <p>
+          In this workshop, we explore creativity support through the lens of human flourishing. We take an open-minded approach to what flourishing might mean: 
+          from enjoyment, learning, mastery, self-expression, and reflection to longer-term personal growth and collective experiences of connection and belonging. 
+          What it means to flourish may differ across people, communities, creative practices, and timescales.
+        </p>
+        <p>
+          We bring together researchers and practitioners to reconsider the purposes and values of creativity support, explore what flourishing might mean in different 
+          creative contexts, and investigate how technologies might foster or inhibit such outcomes. Through collaborative discussions, mapping, and design activities, 
+          we aim to identify new design opportunities and directions for future research.
+        </p>
+      </section>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+      <section>
+        <h2>Workshop Topics</h2>
+        <p class="section-intro">
+          Across three interconnected topics, we invite perspectives from HCI, creative practice and the arts, and research on human flourishing, spanning diverse creative domains and contexts.
+        </p>
+        <p class="section-intro">
+          For a more detailed discussion of these topics and their motivation, please see our <a href="assets/CHI27-HCI_Creativity_Flourishing_Workshop.pdf" target="_blank" rel="noopener noreferrer"><b>full workshop proposal</b></a>.
+        </p>
 
-    html,
-    body {
-      margin: 0;
-      min-height: 100%;
-    }
+        <article class="topic">
+          <figure class="art">
+            <!-- Replace the placeholder with <img src="assets/images/topic-1.png" alt="Description of your illustration"> when ready. -->
+            <div class="placeholder">Hand-drawn illustration<br>Topic 1</div>
+          </figure>
+          <div>
+            <p class="topic-number">Topic 1</p>
+            <h3 style="font-family: 'Schoolbell'">Reframing creativity support – what and who is creativity support for?</h3>
+            <p>
+              This topic concerns the purposes, assumptions, and values that underpin creativity support. 
+              We invite participants to reconsider both <i>what</i> CSTs should ultimately seek to support, as well 
+              as <i>whose</i> creative practice, needs, and values are centred in how support is defined.
+            </p>
+            <p>
+              We welcome positions or provocations that question what constitutes "better" creativity support, 
+              what should count as creativity support in the first place, and who is served (or overlooked) by prevailing 
+              conceptions of support.
+            </p>
+          </div>
+        </article>
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+        <article class="topic reverse">
+          <figure class="art">
+            <!-- Replace the placeholder with <img src="assets/images/topic-2.png" alt="Description of your illustration"> when ready. -->
+            <div class="placeholder">Hand-drawn illustration<br>Topic 2</div>
+          </figure>
+          <div>
+            <p class="topic-number">Topic 2</p>
+            <h3 style="font-family: 'Schoolbell'">What might it mean for creators and communities to flourish?</h3>
+            <p>
+              Creative participation can support different forms of flourishing, from enjoyment, learning, self-expression, and personal 
+              growth to collective experiences of belonging, mutual learning, and feeling safe sharing work. What it means to flourish may 
+              vary across creative practices, individual values, social contexts, and timescales, with different outcomes potentially 
+              complementing one another or coming into tension.
+            </p>
+            <p>
+              We welcome contributions that explore what flourishing might mean for individuals and communities in different creative contexts, 
+              how HCI might recognise and evaluate such outcomes, and how broader perspectives on well-being, personal development, and 
+              community might inform creativity support.
+            </p>
+          </div>
+        </article>
 
-      background: #fff3e8;
+        <article class="topic">
+          <figure class="art">
+            <!-- Replace the placeholder with <img src="assets/images/topic-3.png" alt="Description of your illustration"> when ready. -->
+            <div class="placeholder">Hand-drawn illustration<br>Topic 3</div>
+          </figure>
+          <div>
+            <p class="topic-number">Topic 3</p>
+            <h3 style="font-family: 'Schoolbell'">How can we design CSTs to help people flourish?</h3>
+            <p>
+              Designing CSTs for flourishing raises questions about what kinds of interactions, system behaviours, social arrangements, and design choices 
+              might support valued outcomes in different creative contexts. This includes considering both how technologies can support 
+              flourishing, as well as how they might inadvertently undermine valued aspects of creative participation.
+            </p>
+            <p>
+              We welcome contributions presenting design concepts, prototypes, real-world deployments, case studies, or lessons from creative practice. 
+              We are equally interested in promising design approaches and those that have produced mixed, null, or unexpected outcomes, helping us 
+              identify potential design directions, tensions, and challenges for flourishing-oriented CSTs.
+            </p>
+          </div>
+        </article>
+      </section>
 
-      font-family: "Schoolbell", cursive;
-      text-align: center;
-      padding: 2rem;
-    }
+      <section>
+        <h2>Workshop Goals</h2>
+        <ol>
+          <li>Reconsider the purposes of creativity support tools.</li>
+          <li>Develop a richer account of flourishing through creativity.</li>
+          <li>Translate flourishing into design opportunities and lessons.</li>
+          <li>Develop directions for future research.</li>
+        </ol>
+        <p>
+          Through small-group discussions, visual mapping, collaborative design and collective
+          agenda-setting, we aim to connect person- and community-centred outcomes with future
+          creativity support research.
+        </p>
+        <a href="schedule.html">Explore the planned workshop activities</a>
+      </section>
 
-    main {
-      max-width: 800px;
-    }
+      <section>
+        <h2>Participation</h2>
+        <div class="dates">
+          <div class="date">
+            <strong>11 February 2027</strong>
+            Submission deadline
+          </div>
+          <div class="date">
+            <strong>To be confirmed</strong>
+            Notification of acceptance
+          </div>
+          <div class="date">
+            <strong>To be confirmed</strong>
+            Workshop date, time and room
+          </div>
+        </div>
+        <p>
+          We welcome 2–4 page submissions from researchers and practitioners. Authors of accepted
+          papers will receive priority, while the workshop remains open to CHI attendees.
+        </p>
+        <a href="cfp.html">Read the full call for papers →</a>
+      </section>
 
-    h1 {
-      margin: 0;
-      font-size: clamp(3.5rem, 10vw, 7rem);
-      line-height: 0.95;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-    }
+      <section>
+        <h2>Organisers</h2>
+        <div class="people">
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/samuel-rhys-cox.jpg" alt="Portrait of Samuel Rhys Cox">
+            <div class="person-info">
+              <h3>Samuel Rhys Cox</h3>
+              <p class="role">Assistant Professor</p>
+              <p>Aalborg University; Jönköping University</p>
+              <a class="person-website" href="https://www.samcox.eu" target="_blank" rel="noopener noreferrer">
+                Personal website
+              </a>
+            </div>
+          </article>
 
-    .flourishing {
-      color: #d88972;
-    }
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/michael-yin.jpg" alt="Portrait of Michael Yin">
+            <div class="person-info">
+              <h3>Michael Yin</h3>
+              <p class="role">PhD candidate</p>
+              <p>University of British Columbia</p>
+              <a class="person-website" href="https://www.mikeyin.xyz/" target="_blank" rel="noopener noreferrer">
+                Personal website
+              </a>
+            </div>
+          </article>
 
-    .hci {
-      color: #7289c9;
-    }
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/tianle-ren.jpg" alt="Portrait of Tianle Ren">
+            <div class="person-info">
+              <h3>Tianle Ren</h3>
+              <p class="role">Research engineer</p>
+              <p>National University of Singapore</p>
+              <a class="person-website pending" href="https://flourishinghci.github.io//CHI2027">
+                Website to be added
+              </a>
+            </div>
+          </article>
 
-    h2 {
-      margin: 1.5rem 0 0.5rem;
-      font-size: clamp(1.4rem, 4vw, 2.3rem);
-      font-weight: 400;
-      color: #5e514c;
-    }
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/kevin-chow.jpg" alt="Portrait of Kevin Chow">
+            <div class="person-info">
+              <h3>Kevin Chow</h3>
+              <p class="role">Postdoc</p>
+              <p>New York University</p>
+              <a class="person-website pending" href="https://flourishinghci.github.io//CHI2027">
+                Website to be added
+              </a>
+            </div>
+          </article>
 
-    p {
-      margin: 0.35rem 0;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      color: #766761;
-    }
-  </style>
-</head>
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/rong-huang.jpg" alt="Portrait of Rong Huang">
+            <div class="person-info">
+              <h3>Rong Huang</h3>
+              <p class="role">Postdoc</p>
+              <p>Aalborg University</p>
+              <a class="person-website pending" href="https://flourishinghci.github.io//CHI2027">
+                Website to be added
+              </a>
+            </div>
+          </article>
 
-<body>
-  <main>
-    <h1>
-      <span class="flourishing">Flourishing</span><span class="hci">HCI</span>
-    </h1>
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/jane-l-e.jpg" alt="Portrait of Jane L. E">
+            <div class="person-info">
+              <h3>Jane L. E</h3>
+              <p class="role">Assistant professor</p>
+              <p>National University of Singapore</p>
+              <a class="person-website pending" href="https://flourishinghci.github.io//CHI2027">
+                Website to be added
+              </a>
+            </div>
+          </article>
 
-    <h2>HCI and Creativity: Towards Human Flourishing</h2>
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/sowmya-somanath.jpg" alt="Portrait of Sowmya Somanath">
+            <div class="person-info">
+              <h3>Sowmya Somanath</h3>
+              <p class="role">Associate professor</p>
+              <p>University of Victoria</p>
+              <a class="person-website pending" href="https://flourishinghci.github.io//CHI2027">
+                Website to be added
+              </a>
+            </div>
+          </article>
 
-    <p>CHI 2027 Workshop</p>
-    <p>Website coming soon 🌱</p>
-  </main>
-</body>
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/corey-ford.png" alt="Portrait of Corey Ford">
+            <div class="person-info">
+              <h3>Corey Ford</h3>
+              <p class="role">Lecturer</p>
+              <p>University of the Arts London</p>
+              <a class="person-website pending" href="https://flourishinghci.github.io//CHI2027">
+                Website to be added
+              </a>
+            </div>
+          </article>
+
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/lois-vanhee.png" alt="Portrait of Loïs Vanhée">
+            <div class="person-info">
+              <h3>Loïs Vanhée</h3>
+              <p class="role">Associate professor</p>
+              <p>Umeå University</p>
+              <a class="person-website pending" href="https://flourishinghci.github.io//CHI2027">
+                Website to be added
+              </a>
+            </div>
+          </article>
+
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/jeanette_falk.jpg" alt="Portrait of Jeanette Falk">
+            <div class="person-info">
+              <h3>Jeanette Falk</h3>
+              <p class="role">Assistant professor</p>
+              <p>Aalborg University</p>
+              <a class="person-website pending" href="https://flourishinghci.github.io//CHI2027">
+                Website to be added
+              </a>
+            </div>
+          </article>
+
+          <article class="person">
+            <img class="person-photo" src="assets/images/organisers/niels-van-berkel.jpg" alt="Portrait of Niels van Berkel">
+            <div class="person-info">
+              <h3>Niels van Berkel</h3>
+              <p class="role">Professor</p>
+              <p>Aalborg University</p>
+              <a class="person-website pending" href="https://flourishinghci.github.io//CHI2027">
+                Website to be added
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Workshop Proposal &amp; Contact</h2>
+        <p><a href="assets/CHI27-HCI_Creativity_Flourishing_Workshop.pdf" target="_blank" rel="noopener noreferrer">View the full workshop proposal (PDF)</a>.</p>
+        <p>For any questions please <a href="mailto:srcox@cs.aau.dk">contact the workshop organisers</a>.</p>
+      </section>
+    </main>
+
+  </body>
 </html>
