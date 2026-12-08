@@ -126,10 +126,11 @@
       top: var(--start-y, 50vh);
       left: var(--start-x, 50vw);
       display: block;
-      font-size: 2rem;
-      line-height: 1;
-      transform: translate(-50%, -50%);
-      transform-origin: center;
+      height: var(--seedling-height, 2rem);
+      width: auto;
+      aspect-ratio: 93 / 106;
+      transform: translate(-50%, -100%) scale(1);
+      transform-origin: center bottom;
     }
 
     .is-falling .title-seedling {
@@ -171,11 +172,11 @@
 
     @keyframes seedling-grow {
       from {
-        transform: translate(-50%, -50%) scale(1);
+        transform: translate(-50%, -100%) scale(1);
       }
 
       to {
-        transform: translate(-50%, -50%) scale(65);
+        transform: translate(-50%, -100%) scale(var(--grow-scale, 1));
       }
     }
 
@@ -203,7 +204,23 @@
     </section>
   </main>
   <div class="bloom-overlay" aria-hidden="true">
-    <span class="bloom-seedling">🌱</span>
+    <svg class="bloom-seedling" viewBox="7 14 93 106">
+      <defs>
+        <linearGradient id="left-leaf" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#a1d95d"/>
+          <stop offset="1" stop-color="#59ad43"/>
+        </linearGradient>
+        <linearGradient id="right-leaf" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b2e365"/>
+          <stop offset="1" stop-color="#6bb946"/>
+        </linearGradient>
+      </defs>
+      <path d="M52 81 C36 78 18 68 13 54 C9 43 16 37 26 40 C41 44 51 60 56 76 C56 79 55 81 52 81Z" fill="url(#left-leaf)"/>
+      <path d="M53 70 C55 49 68 24 86 16 C96 11 100 18 96 30 C90 48 73 64 56 72 C55 72 54 71 53 70Z" fill="url(#right-leaf)"/>
+      <path d="M53 118 C49 98 50 77 55 55" fill="none" stroke="#4f9844" stroke-linecap="round" stroke-width="4"/>
+      <path d="M52 81 C45 68 36 59 24 52" fill="none" stroke="#579f45" stroke-linecap="round" stroke-width="3.5"/>
+      <path d="M54 69 C63 57 74 46 88 34" fill="none" stroke="#579f45" stroke-linecap="round" stroke-width="3.5"/>
+    </svg>
   </div>
   <script>
     const visitLink = document.querySelector(".visit-link");
@@ -218,6 +235,15 @@
 
     bloomSeedling.addEventListener("animationend", (event) => {
       if (event.animationName === "seedling-fall") {
+        bloomSeedling.style.setProperty("--start-x", "50vw");
+        bloomSeedling.style.setProperty("--start-y", "82vh");
+        const seedlingBounds = bloomSeedling.getBoundingClientRect();
+        const landingY = window.innerHeight * 0.82;
+        const growScale = Math.min(
+          (window.innerWidth * 0.9) / seedlingBounds.width,
+          (landingY * 0.9) / seedlingBounds.height
+        );
+        bloomSeedling.style.setProperty("--grow-scale", `${growScale}`);
         document.body.classList.add("is-growing");
       } else if (event.animationName === "seedling-grow") {
         window.location.assign(visitLink.href);
@@ -238,8 +264,8 @@
 
       const bounds = titleSeedling.getBoundingClientRect();
       bloomSeedling.style.setProperty("--start-x", `${bounds.left + bounds.width / 2}px`);
-      bloomSeedling.style.setProperty("--start-y", `${bounds.top + bounds.height / 2}px`);
-      bloomSeedling.style.fontSize = window.getComputedStyle(titleSeedling).fontSize;
+      bloomSeedling.style.setProperty("--start-y", `${bounds.bottom}px`);
+      bloomSeedling.style.setProperty("--seedling-height", `${bounds.height}px`);
       document.body.classList.add("is-falling");
     });
   </script>
