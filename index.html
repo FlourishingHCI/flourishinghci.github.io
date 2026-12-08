@@ -80,6 +80,10 @@
       line-height: 1.25;
     }
 
+    .title-seedling {
+      display: inline-block;
+    }
+
     .visit-link {
       display: inline-flex;
       align-items: center;
@@ -112,31 +116,66 @@
       position: fixed;
       z-index: 2;
       inset: 0;
-      display: grid;
-      place-items: center;
       overflow: hidden;
-      background: var(--paper);
       visibility: hidden;
+      pointer-events: none;
     }
 
     .bloom-seedling {
-      font-size: 35vmin;
+      position: fixed;
+      top: var(--start-y, 50vh);
+      left: var(--start-x, 50vw);
+      display: block;
+      font-size: 2rem;
       line-height: 1;
-      transform: scale(0.02) rotate(0deg);
+      transform: translate(-50%, -50%);
       transform-origin: center;
     }
 
-    .is-leaving .bloom-overlay {
+    .is-falling .title-seedling {
+      visibility: hidden;
+    }
+
+    .is-falling .bloom-overlay,
+    .is-growing .bloom-overlay {
       visibility: visible;
     }
 
-    .is-leaving .bloom-seedling {
-      animation: seedling-bloom 1.6s cubic-bezier(0.15, 0.7, 0.25, 1) forwards;
+    .is-falling .bloom-seedling {
+      animation: seedling-fall 1.8s cubic-bezier(0.35, 0.15, 0.65, 1) forwards;
     }
 
-    @keyframes seedling-bloom {
+    .is-growing .bloom-seedling {
+      animation: seedling-grow 1.5s cubic-bezier(0.2, 0.65, 0.3, 1) 280ms both;
+    }
+
+    @keyframes seedling-fall {
+      0% {
+        top: var(--start-y);
+        left: var(--start-x);
+      }
+
+      30% {
+        left: calc(var(--start-x) + 20px);
+      }
+
+      65% {
+        left: calc(var(--start-x) - 14px);
+      }
+
+      100% {
+        top: 82vh;
+        left: 50vw;
+      }
+    }
+
+    @keyframes seedling-grow {
+      from {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
       to {
-        transform: scale(7) rotate(360deg);
+        transform: translate(-50%, -50%) scale(65);
       }
     }
 
@@ -157,7 +196,7 @@
     </h1>
     <section class="workshop-card" aria-labelledby="workshop-title">
       <p class="eyebrow">CHI 2027 Workshop</p>
-      <h2 id="workshop-title">HCI and Creativity: Towards Human Flourishing <span aria-hidden="true">🌱</span></h2>
+      <h2 id="workshop-title">HCI and Creativity: Towards Human Flourishing <span class="title-seedling" aria-hidden="true">🌱</span></h2>
       <a class="visit-link" href="CHI2027/index.html">
         Visit the workshop website <span aria-hidden="true">→</span>
       </a>
@@ -168,10 +207,21 @@
   </div>
   <script>
     const visitLink = document.querySelector(".visit-link");
+    const titleSeedling = document.querySelector(".title-seedling");
+    const bloomSeedling = document.querySelector(".bloom-seedling");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     window.addEventListener("pageshow", () => {
-      document.body.classList.remove("is-leaving");
+      document.body.classList.remove("is-falling", "is-growing");
+      bloomSeedling.removeAttribute("style");
+    });
+
+    bloomSeedling.addEventListener("animationend", (event) => {
+      if (event.animationName === "seedling-fall") {
+        document.body.classList.add("is-growing");
+      } else if (event.animationName === "seedling-grow") {
+        window.location.assign(visitLink.href);
+      }
     });
 
     visitLink.addEventListener("click", (event) => {
@@ -186,8 +236,11 @@
         return;
       }
 
-      document.body.classList.add("is-leaving");
-      window.setTimeout(() => window.location.assign(visitLink.href), 1650);
+      const bounds = titleSeedling.getBoundingClientRect();
+      bloomSeedling.style.setProperty("--start-x", `${bounds.left + bounds.width / 2}px`);
+      bloomSeedling.style.setProperty("--start-y", `${bounds.top + bounds.height / 2}px`);
+      bloomSeedling.style.fontSize = window.getComputedStyle(titleSeedling).fontSize;
+      document.body.classList.add("is-falling");
     });
   </script>
 </body>
