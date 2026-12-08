@@ -3,83 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <meta name="theme-color" content="#fff3e8">
   <title>FlourishingHCI</title>
-
-  <!-- Hand-drawn font loaded automatically by the browser -->
+  <link rel="icon" type="image/svg+xml" href="CHI2027/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
-
   <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff3e8;
+      --ink: #5e514c;
+      --coral: #d88972;
+      --blue: #7289c9;
+      --link: #40568f;
+      --line: #e4cfc1;
+    }
+
     * {
       box-sizing: border-box;
     }
 
-    html,
-    body {
-      margin: 0;
-      min-height: 100%;
-    }
-
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      background: #fff3e8;
-
-      font-family: "Schoolbell", cursive;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: 32px 20px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, sans-serif;
       text-align: center;
-      padding: 2rem;
     }
 
     main {
-      max-width: 800px;
+      width: min(800px, 100%);
     }
 
     h1 {
       margin: 0;
+      font-family: Schoolbell, cursive;
       font-size: clamp(3.5rem, 10vw, 7rem);
-      line-height: 0.95;
       font-weight: 400;
       letter-spacing: 0.02em;
+      line-height: 0.95;
     }
 
     .flourishing {
-      color: #d88972;
+      color: var(--coral);
     }
 
     .hci {
-      color: #7289c9;
+      color: var(--blue);
+    }
+
+    .workshop-card {
+      margin: 32px auto 0;
+      padding: clamp(24px, 5vw, 40px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff8f1;
+      box-shadow: 0 12px 32px rgb(94 81 76 / 8%);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--link);
+      font-family: Schoolbell, cursive;
+      font-size: 1.35rem;
     }
 
     h2 {
-      margin: 1.5rem 0 0.5rem;
-      font-size: clamp(1.4rem, 4vw, 2.3rem);
+      margin: 0;
+      font-size: clamp(1.55rem, 4vw, 2.3rem);
       font-weight: 400;
-      color: #5e514c;
+      line-height: 1.25;
     }
 
-    p {
-      margin: 0.35rem 0;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      color: #766761;
+    .visit-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 14px 22px;
+      border: 2px solid var(--link);
+      border-radius: 12px;
+      background: var(--link);
+      color: white;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      font-weight: 650;
+      text-decoration: none;
+      transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .visit-link:hover {
+      transform: translateY(-2px);
+      background: transparent;
+      color: var(--link);
+    }
+
+    .visit-link:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    .bloom-overlay {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--paper);
+      visibility: hidden;
+    }
+
+    .bloom-seedling {
+      font-size: 35vmin;
+      line-height: 1;
+      transform: scale(0.02) rotate(0deg);
+      transform-origin: center;
+    }
+
+    .is-leaving .bloom-overlay {
+      visibility: visible;
+    }
+
+    .is-leaving .bloom-seedling {
+      animation: seedling-bloom 1.6s cubic-bezier(0.15, 0.7, 0.25, 1) forwards;
+    }
+
+    @keyframes seedling-bloom {
+      to {
+        transform: scale(7) rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-
 <body>
   <main>
     <h1>
       <span class="flourishing">Flourishing</span><span class="hci">HCI</span>
     </h1>
-
-    <h2>HCI and Creativity: Towards Human Flourishing</h2>
-
-    <p>CHI 2027 Workshop</p>
-    <p>Website coming soon 🌱</p>
+    <section class="workshop-card" aria-labelledby="workshop-title">
+      <p class="eyebrow">CHI 2027 Workshop</p>
+      <h2 id="workshop-title">HCI and Creativity: Towards Human Flourishing <span aria-hidden="true">🌱</span></h2>
+      <a class="visit-link" href="CHI2027/index.html">
+        Visit the workshop website <span aria-hidden="true">→</span>
+      </a>
+    </section>
   </main>
+  <div class="bloom-overlay" aria-hidden="true">
+    <span class="bloom-seedling">🌱</span>
+  </div>
+  <script>
+    const visitLink = document.querySelector(".visit-link");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    window.addEventListener("pageshow", () => {
+      document.body.classList.remove("is-leaving");
+    });
+
+    visitLink.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (prefersReducedMotion.matches) {
+        window.location.assign(visitLink.href);
+        return;
+      }
+
+      document.body.classList.add("is-leaving");
+      window.setTimeout(() => window.location.assign(visitLink.href), 1650);
+    });
+  </script>
 </body>
 </html>
